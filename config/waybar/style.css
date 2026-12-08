@@ -1,0 +1,70 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* Contenedor general de cada grupo de módulos */
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    background-color: #24283b;
+    border-radius: 14px;
+    padding: 0 12px;
+    margin: 0 3px;
+    color: #c0caf5;
+    border: 1px solid #3b3f5c;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    color: #565f89;
+    padding: 0 6px;
+    background: transparent;
+    border-radius: 10px;
+}
+
+#workspaces button.active {
+    color: #7aa2f7;
+}
+
+#workspaces button:hover {
+    color: #bb9af7;
+}
+
+/* Reloj con acento morado */
+#clock {
+    color: #bb9af7;
+    font-weight: bold;
+}
+
+/* Iconos con acento azul */
+#pulseaudio,
+#network,
+#battery {
+    color: #7aa2f7;
+}
+
+#battery.warning {
+    color: #e0af68;
+}
+
+#battery.critical {
+    color: #f7768e;
+}
+
+#tray {
+    padding: 0 10px;
+}
