@@ -66,9 +66,8 @@ El repo no instala Arch: empieza cuando ya tienes el sistema base arrancando. Da
 
 ## Opción 1: restaurar todo con el script
 ```sh
-sudo pacman -S --needed git github-cli
-gh auth login                     # el repo es privado
-gh repo clone ElkinAcevedo/dotfiles ~/dotfiles
+sudo pacman -S --needed git
+git clone https://github.com/ElkinAcevedo/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 Instala los paquetes y yay, crea los symlinks (si ya existe una carpeta la renombra a `.bak-<fecha>`), clona nvim y activa el aviso de batería.
