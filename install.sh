@@ -31,7 +31,6 @@ fi
 grep -v '^yay$' "$DIR/aur.txt" | yay -S --needed - || true
 
 enlaces
-sudo install -Dm644 "$DIR/etc/systemd/sleep.conf.d/hibernar.conf" /etc/systemd/sleep.conf.d/hibernar.conf
 [ -d "$HOME/.config/nvim" ] || git clone https://github.com/ElkinAcevedo/nvim-config.git "$HOME/.config/nvim"
 systemctl --user daemon-reload
 systemctl --user enable --now battery-warn.service

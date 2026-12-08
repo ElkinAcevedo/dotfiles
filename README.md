@@ -48,7 +48,7 @@ sudo pacman -S --needed git
 git clone https://github.com/ElkinAcevedo/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
-Instala los paquetes y yay, crea los symlinks (si ya existe una carpeta la renombra a `.bak-<fecha>`), copia `hibernar.conf`, clona nvim y activa el aviso de batería.
+Instala los paquetes y yay, crea los symlinks (si ya existe una carpeta la renombra a `.bak-<fecha>`), clona nvim y activa el aviso de batería.
 Con `./install.sh --enlaces` solo crea los symlinks, sin instalar nada.
 
 ## Opción 2: copiar solo lo que quieras, a mano
@@ -65,8 +65,17 @@ Ojo: con `cp` las copias ya no se sincronizan con el repo. Si quieres que sí, u
 
 Para ver qué paquete necesita cada cosa, busca en `pkglist.txt`. Waybar usa Nerd Fonts para los iconos y `pavucontrol` al hacer clic en el volumen.
 
-## Notas
-- `hypr/hyprpaper.conf` tiene la ruta `/home/elkin`. Si cambias de usuario, edítala.
+## Configurar a mano (depende del equipo/instalación)
+El script no toca esto a propósito: cambia según el hardware o la instalación, y hacerlo mal puede dejar el sistema sin arrancar.
+
+- **Hibernación.** En este equipo: swapfile de 16G en `/swapfile`, `resume=UUID=...` en los parámetros del kernel y hook `systemd` en `/etc/mkinitcpio.conf`. En una instalación nueva el UUID cambia: crea el swap (≥ tu RAM), añade `resume=` al bootloader, `sudo mkinitcpio -P`, prueba `systemctl hibernate` y **solo entonces** copia `etc/systemd/sleep.conf.d/hibernar.conf` a `/etc/systemd/sleep.conf.d/`. Sin eso, la suspensión de hypridle a los 30 min falla.
+- **Monitor.** `hyprpaper.conf` usa `eDP-1` (pantalla del portátil, 1366x768). Mira el nombre con `hyprctl monitors` y ajústalo; si usas monitor externo, añade su `hl.monitor` en `hyprland.lua`.
+- **Ruta del usuario.** `hyprpaper.conf` tiene `/home/elkin`. Cambia si tu usuario es otro.
+- **Drivers de GPU.** Este equipo es Intel Iris Xe (`mesa`, `vulkan-intel`). Con NVIDIA hay que instalar sus drivers y variables extra para Hyprland.
+- **Teclado.** `kb_layout = "us"` en `hyprland.lua`. Cámbialo si el teclado es otro (p. ej. `latam`, `es`).
+- **Bootloader, red, Bluetooth, audio y zona horaria.** Del instalador de Arch, no de este repo.
+- **Claves y cuentas.** Claves SSH y `gh auth login` (no se guardan aquí por seguridad).
+- **Gestor de archivos.** `ALT + E` abre dolphin, que no está instalado: instálalo o cambia `fileManager` en `hyprland.lua`.
 
 ## Guardar cambios
 ```sh
