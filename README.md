@@ -2,6 +2,20 @@
 
 Mi configuración de escritorio con Hyprland. En `~/.config/...` las carpetas son symlinks a este repo, así que lo que edito queda aquí.
 
+## Capturas
+
+![Escritorio con waybar](capturas/escritorio.png)
+*Escritorio: waybar arriba (workspaces, reloj, volumen, red, batería) y fondo con hyprpaper.*
+
+![fastfetch en kitty](capturas/fastfetch.png)
+*kitty con fastfetch.*
+
+![Neovim](capturas/nvim.png)
+*Neovim con LSP (clangd).*
+
+![yazi](capturas/yazi.png)
+*yazi con tema rose-pine-moon y vista previa de PDF.*
+
 ## Qué hay configurado
 
 | Carpeta | Qué es | Detalles |
