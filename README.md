@@ -15,6 +15,7 @@ Mi configuración de escritorio con Hyprland. En `~/.config/...` las carpetas so
 | `config/fastfetch/` | Info del sistema | Logo pequeño a la izquierda. |
 | `local/bin/battery-warn` + `config/systemd/user/battery-warn.service` | Aviso de batería baja | Notifica al 20, 15 y 10 %. Corre como servicio de usuario. |
 | `etc/systemd/sleep.conf.d/hibernar.conf` | Sistema | Tras 1 h suspendido, hiberna. |
+| `zprofile` → `~/.zprofile` | Arranque | Al entrar en tty1 lanza Hyprland solo (`start-hyprland`). No hay gestor de inicio de sesión gráfico. Requiere zsh como shell. |
 | `pkglist.txt` / `aur.txt` | Paquetes | Lo que tengo instalado (pacman / AUR). |
 
 nvim está en su propio repo (`nvim-config`); `install.sh` lo clona.
@@ -41,6 +42,13 @@ nvim está en su propio repo (`nvim-config`); `install.sh` lo clona.
 | `Print` | Captura completa a `~/Pictures` |
 | `CTRL + Print` | Captura de región a `~/Pictures` |
 | `SHIFT + Print` | Captura de región al portapapeles |
+
+## Antes de empezar (sirve con instalación manual o con archinstall)
+El repo no instala Arch: empieza cuando ya tienes el sistema base arrancando. Da igual si lo instalaste a mano (guía de la wiki) o con `archinstall`. Necesitas:
+1. Arch instalado y arrancando, con bootloader (aquí uso GRUB) y `linux`, `linux-firmware`, `base`, `base-devel`.
+2. Tu usuario con `sudo` funcionando.
+3. Internet (abajo explico cómo lo tengo yo).
+4. zsh como shell: `chsh -s /usr/bin/zsh`. Si no, `.zprofile` no se lee y Hyprland no arranca solo.
 
 ## Opción 1: restaurar todo con el script
 ```sh
@@ -73,7 +81,14 @@ El script no toca esto a propósito: cambia según el hardware o la instalación
 - **Ruta del usuario.** `hyprpaper.conf` tiene `/home/elkin`. Cambia si tu usuario es otro.
 - **Drivers de GPU.** Este equipo es Intel Iris Xe (`mesa`, `vulkan-intel`). Con NVIDIA hay que instalar sus drivers y variables extra para Hyprland.
 - **Teclado.** `kb_layout = "us"` en `hyprland.lua`. Cámbialo si el teclado es otro (p. ej. `latam`, `es`).
-- **Bootloader, red, Bluetooth, audio y zona horaria.** Del instalador de Arch, no de este repo.
+- **Red.** Uso `iwd` + `systemd-networkd` + `systemd-resolved` (sin NetworkManager). En una instalación manual:
+  - Crea `/etc/systemd/network/25-wireless.network` con `[Match] Name=wlan0` y `[Network] DHCP=yes` (mira el nombre de tu interfaz con `ip link`).
+  - `sudo systemctl enable --now iwd systemd-networkd systemd-resolved`.
+  - `sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`.
+  - Conéctate con `iwctl`.
+- **Bluetooth.** `sudo systemctl enable --now bluetooth`.
+- **Audio.** `pipewire`, `pipewire-pulse` y `wireplumber` vienen en `pkglist.txt` y arrancan solos por usuario.
+- **Bootloader, zona horaria, idioma y hostname.** Son parte de instalar Arch (manual o archinstall), no de este repo.
 - **Claves y cuentas.** Claves SSH y `gh auth login` (no se guardan aquí por seguridad).
 - **Gestor de archivos.** `ALT + E` abre dolphin, que no está instalado: instálalo o cambia `fileManager` en `hyprland.lua`.
 

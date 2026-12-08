@@ -19,6 +19,7 @@ enlaces() {
     done
     enlazar "$DIR/config/systemd/user/battery-warn.service" "$HOME/.config/systemd/user/battery-warn.service"
     enlazar "$DIR/local/bin/battery-warn" "$HOME/.local/bin/battery-warn"
+    enlazar "$DIR/zprofile" "$HOME/.zprofile"
 }
 
 if [ "${1:-}" = --enlaces ]; then enlaces; exit; fi
