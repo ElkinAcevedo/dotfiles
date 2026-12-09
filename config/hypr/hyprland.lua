@@ -291,7 +291,7 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('sh -c \'grim -g "$(slurp)" - | wl-copy
 local fullscreenCmd = [[sh -c 'grim ~/Pictures/$(date +%s).png']]
 hl.bind("Print", hl.dsp.exec_cmd(fullscreenCmd))
 
-local regionCmd = [[sh -c 'g=$(slurp) && grim -g "$g" ~/Paralelas/capturas_taller16/$(date +%s).png']]
+local regionCmd = [[sh -c 'g=$(slurp) && grim -g "$g" ~/Pictures/$(date +%s).png']]
 hl.bind("CTRL + Print", hl.dsp.exec_cmd(regionCmd))
 
 -- Switch workspaces with mainMod + [0-9]
