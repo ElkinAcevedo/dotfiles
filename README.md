@@ -30,6 +30,7 @@ Mi configuración de escritorio con Hyprland. En `~/.config/...` las carpetas so
 | `local/bin/battery-warn` + `config/systemd/user/battery-warn.service` | Aviso de batería baja | Notifica al 20, 15 y 10 %. Corre como servicio de usuario. |
 | `etc/systemd/sleep.conf.d/hibernar.conf` | Sistema | Tras 1 h suspendido, hiberna. |
 | `zprofile` → `~/.zprofile` | Arranque | Al entrar en tty1 lanza Hyprland solo (`start-hyprland`). No hay gestor de inicio de sesión gráfico. Requiere zsh como shell. |
+| `zshrc` → `~/.zshrc` | Shell | Prompt corto estilo fish con rama de git y hora, fastfetch al abrir la terminal (logo en `config/fastfetch/logo.png`), historial y `ls` con iconos usando eza (`ls`, `ll`, `la`, `tree`). |
 | `pkglist.txt` / `aur.txt` | Paquetes | Lo que tengo instalado (pacman / AUR). |
 
 nvim está en su propio repo (`nvim-config`); `install.sh` lo clona.

@@ -16,6 +16,7 @@ docker-compose
 dunst
 efibootmgr
 ex-vi-compat
+eza
 fastfetch
 fd
 ffmpegthumbnailer
